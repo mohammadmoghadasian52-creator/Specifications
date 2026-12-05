@@ -1,0 +1,1334 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>برنامه هفتگی</title>
+
+    <link rel="icon" type="image/x-icon" href="logo.ico">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: transparent;
+            position: relative;
+            isolation: isolate;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            padding-bottom: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+
+            font-family: Tahoma, Arial, sans-serif;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Optimized animated background */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -2%;
+            z-index: -1;
+            pointer-events: none;
+
+            background: linear-gradient(
+                0deg,
+                rgb(11, 6, 53),
+                rgb(29, 25, 80),
+                rgb(53, 59, 115),
+                rgb(61, 76, 67),
+                rgb(53, 65, 58),
+                rgb(0, 0, 0)
+            );
+
+            background-size: 850% 850%;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            will-change: transform;
+
+            animation: gradientDrift 20s ease-in-out infinite alternate;
+        }
+
+        header {
+            background-color: #0000002f;
+            color: rgb(252, 225, 172);
+
+            margin: 0 0 1.60rem 0;
+            padding: 1.875rem;
+
+            border: 1px solid floralwhite;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+
+            font-family: Tahoma, Arial, sans-serif;
+            font-weight: bold;
+            font-size: 1.875rem;
+            text-align: center;
+
+            box-shadow: 0 0 0.9375rem rgb(255, 215, 136);
+        }
+
+        @keyframes gradientDrift {
+            0% {
+                transform: translate3d(-1.2%, -0.8%, 0);
+            }
+
+            50% {
+                transform: translate3d(1.2%, 0.8%, 0);
+            }
+
+            100% {
+                transform: translate3d(-0.8%, 1.2%, 0);
+            }
+        }
+
+        .Flex {
+            display: flex;
+            padding-bottom: 0.5rem;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0;
+            min-height: 75vh;
+            margin: 3.25rem;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0;
+            min-height: 100vh;
+        }
+
+        .custom-table {
+            flex: 1;
+            margin: 0;
+            background-color: hsl(0, 0%, 0%);
+            width: 65%;
+            height: 37.25rem;
+            border-collapse: separate;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: none;
+            opacity: 1;
+            border: 2px solid floralwhite;
+            border-radius: 1.25rem;
+        }
+
+        .table-CI {
+            margin: auto;
+            padding: 1rem !important;
+            font-size: medium;
+            background-size: cover;
+            background-repeat: no-repeat;
+            width: 95%;
+            height: 37.25rem;
+            border-collapse: separate;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            max-width: 50.875rem;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: none;
+            opacity: 1;
+            border: 1px solid floralwhite;
+            border-spacing: 0.4rem;
+            border-radius: 1.25rem;
+            box-shadow: 0 0 0.9375rem rgb(255, 215, 136);
+        }
+
+        .trbbb {
+            padding: 0.625rem;
+            text-align: center;
+            align-items: center;
+            color: #ffffff;
+            font-weight: bold;
+            border-top: 1px initial #000000;
+            border-left: 1px initial #000000;
+            border-right: 1px initial #000000;
+            transition: background-color 0.3s ease-in,
+                color 0.3s ease-in,
+                transform 0.3s ease-in,
+                box-shadow 0.3s ease-in;
+            border-radius: 0.625rem;
+            margin: 0rem;
+        }
+
+        .praperty {
+            align-items: center;
+            justify-content: center;
+            background-color: #000000;
+        }
+
+        .banner-cell {
+            padding: 0px;
+            background: #e9e6e600;
+            border-bottom: 4px solid #00000000;
+        }
+
+        .image-PL {
+            padding: 0px;
+            width: 100%;
+            height: 13.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: #00000000;
+        }
+
+        .image-PL img {
+            padding: 0px;
+            width: 100%;
+            height: 13.75rem;
+            border-top-right-radius: 0px;
+            border-bottom-left-radius: 0;
+            object-fit: cover;
+        }
+
+        .image-PR {
+            padding: 0px;
+            width: 100%;
+            height: 13.75rem;
+            border-top-right-radius: 20px;
+            border-top-left-radius: 20px;
+            object-fit: cover;
+        }
+
+        .image-PR img {
+            padding: 0px;
+            width: 100%;
+            height: 100%;
+            border-top-right-radius: 20px;
+            border-top-left-radius: 20px;
+            object-fit: cover;
+        }
+
+        td {
+            width: 90%;
+            height: 4.840rem;
+            background-color: #4fa1ff23;
+            text-align: center;
+            align-items: center;
+            color: #000000;
+            font-weight: bold;
+
+            transition: background-color 0.3s ease-in,
+                color 0.3s ease-in,
+                transform 0.3s ease-in,
+                box-shadow 0.3s ease-in;
+
+            border-radius: 0.625rem;
+            border: 1px solid rgba(0, 0, 0, 0.459);
+        }
+
+        .time-col {
+            padding-right: 1.6rem !important;
+            padding-left: 1.6rem !important;
+        }
+
+        td:first-child {
+            background: #6e6e6e46;
+            border: 1px solid rgba(0, 0, 0, 0.459);
+            color: #000000;
+            width: 90%;
+            font-size: 1rem;
+            border-spacing: 0.4rem;
+            padding-right: 1.8rem;
+            padding-left: 1.8rem;
+        }
+
+        /* Hover only on devices with a mouse */
+
+        @media (hover: hover) and (pointer: fine) {
+            tr:hover td {
+                background-color: rgba(0, 0, 0, 0.459) !important;
+                transform: scale(1.01);
+                color: rgb(255, 255, 255);
+                opacity: 1;
+                box-shadow: 0 0 0.9375rem rgb(255, 215, 136);
+            }
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cell-text {
+            text-shadow: 1px 1px 2px #000000;
+        }
+
+        h2 {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular',
+                'Lucida Grande', 'Lucida Sans Unicode',
+                Geneva, Verdana, sans-serif;
+
+            text-align: center;
+            background-color: #000000;
+            color: rgb(192, 192, 192);
+            border-radius: 1.25rem;
+            padding: 0.3125rem;
+        }
+
+        .fff {
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 20px;
+            background-color: #00000080;
+            box-shadow: 0 0 0.9375rem rgb(255, 215, 136);
+            border: 1px solid rgb(255, 255, 255);
+            padding: 1rem;
+            margin-top: 0;
+            color: #ffffff;
+        }
+
+        footer {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #0000002f;
+            color: rgb(255, 215, 136);
+            margin: 0;
+            padding: 1.875rem;
+            border: 1px solid floralwhite;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border-bottom-left-radius: 0px;
+            border-bottom-right-radius: 0px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-weight: bold;
+            font-size: 1.875rem;
+            text-align: center;
+            box-shadow: 0 0 0.9375rem rgb(252, 225, 172);
+        }
+
+        .Created {
+            text-align: left;
+            font-family: cursive;
+            color: aqua;
+            display: block;
+            padding: 0.2rem;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 900px) {
+
+            .Flex {
+                flex-direction: column;
+                margin: 1.25rem;
+                min-height: auto;
+            }
+
+            .custom-table {
+                width: 100%;
+                height: auto;
+                border-radius: 1.25rem;
+            }
+
+            .table-CI {
+                max-width: 100%;
+                height: auto;
+                border-radius: 1.25rem;
+            }
+
+            td {
+                width: auto;
+                font-size: 0.85rem;
+                padding: 0.4rem;
+            }
+
+            td:first-child {
+                width: 30%;
+                padding-right: 0.5rem;
+                padding-left: 0.5rem;
+            }
+
+            header,
+            footer {
+                font-size: 1.25rem;
+                padding: 1rem;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .Flex {
+                margin: 0.75rem;
+                padding-bottom: 0.5rem;
+            }
+
+            .table-CI {
+                width: 100%;
+                max-width: 100%;
+                padding: 0.5rem !important;
+                height: auto;
+                overflow-x: auto;
+            }
+
+            .table-CI table {
+                width: 100%;
+                table-layout: fixed;
+                border-spacing: 0.25rem;
+            }
+
+            td {
+                height: 3.5rem;
+                font-size: clamp(0.65rem, 2.8vw, 0.85rem);
+                padding: 0.25rem;
+                overflow-wrap: anywhere;
+            }
+
+            td:first-child {
+                width: 23%;
+                padding: 0.25rem;
+                font-size: clamp(0.65rem, 2.8vw, 0.85rem);
+            }
+
+            .time-col {
+                padding-right: 0.25rem !important;
+                padding-left: 0.25rem !important;
+            }
+
+            .fff {
+                font-size: 1.1rem;
+            }
+
+            header,
+            footer {
+                font-size: 1.1rem;
+                padding: 1.1rem;
+            }
+
+            .Created {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Very small screens */
+
+        @media (max-width: 360px) {
+
+            .Flex {
+                margin: 0.4rem;
+            }
+
+            .table-CI {
+                padding: 0.3rem !important;
+            }
+
+            .table-CI table {
+                border-spacing: 0.15rem;
+            }
+
+            td,
+            td:first-child {
+                font-size: 0.65rem;
+                padding: 0.2rem;
+            }
+
+            header,
+            footer {
+                font-size: 1rem;
+            }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before {
+                animation: none;
+                will-change: auto;
+            }
+        }
+
+        /* Settings Button */
+
+        .settings-btn {
+            position: fixed !important;
+            top: 18px;
+            left: 18px;
+            z-index: 3000;
+
+            width: 46px;
+            height: 46px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid #ffffff80;
+            border-radius: 12px;
+            background: #000000a6;
+            color: #ffdfa0;
+
+            font-size: 25px;
+            cursor: pointer;
+
+            transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .settings-btn:hover {
+            transform: rotate(45deg);
+            box-shadow: 0 0 15px #ffd788;
+        }
+
+        /* Settings Overlay */
+
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            background: #000000a6;
+            backdrop-filter: blur(7px);
+
+            padding: 15px;
+        }
+
+        .settings-overlay.active {
+            display: flex;
+        }
+
+        /* Settings Panel */
+
+        .settings-panel {
+            width: 100%;
+            max-height: calc(100dvh - 30px);
+            overflow-y: auto;
+            font-family: Tahoma, Arial, sans-serif;
+            max-width: 390px;
+
+            padding: 24px;
+
+            background: #17172a;
+            color: white;
+
+            border: 1px solid #ffd788;
+            border-radius: 18px;
+
+            box-shadow: 0 0 30px #ffd78845;
+
+            animation: panelShow 0.25s ease;
+        }
+
+        @keyframes panelShow {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .settings-header h2 {
+            margin: 0;
+            background: none;
+            color: #ffdfa0;
+        }
+
+        .settings-header button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 20px;
+        }
+
+        .setting-item label {
+            font-size: 14px;
+            color: #e6d5b5;
+        }
+
+        .setting-item select {
+            width: 100%;
+            padding: 12px;
+
+            background: #292941;
+            color: white;
+
+            border: 1px solid #ffffff35;
+            border-radius: 9px;
+
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+
+            background: #604b32;
+            color: white;
+
+            border: 1px solid #ffd788;
+            border-radius: 9px;
+
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #80613d;
+        }
+
+        /* Light Theme */
+
+        body.light-mode {
+            background: transparent;
+            color: #222;
+        }
+
+        body.light-mode::before {
+            background: linear-gradient(
+                135deg,
+                #e7e5df,
+                #c6d1dd,
+                #e6d7bd
+            );
+
+            background-size: 850% 850%;
+            background-position: center;
+        }
+
+        /* Animation Control */
+
+        body.animation-off::before {
+            animation: none;
+        }
+
+        /* Light Settings Panel */
+
+        body.light-mode .settings-panel {
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        body.light-mode .setting-item label {
+            color: #333;
+        }
+
+        body.light-mode .setting-item select {
+            background: #fff;
+            color: #222;
+            border-color: #aaa;
+        }
+
+        body.light-mode .settings-header h2 {
+            color: #72552c;
+        }
+
+        body.light-mode .settings-header button {
+            color: #222;
+        }
+
+        /* Font Sizes */
+
+        body.font-small .table-CI td {
+            font-size: 0.75rem;
+        }
+
+        body.font-large .table-CI td {
+            font-size: 1.15rem;
+        }
+
+        /* Mobile Settings */
+
+        @media (max-width: 600px) {
+
+            .settings-btn {
+                position: fixed !important;
+                top: 10px;
+                left: 10px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .settings-panel {
+                max-width: 350px;
+                padding: 19px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <button class="settings-btn" id="settingsBtn"
+        aria-label="Settings" title="Settings">
+        ⚙
+    </button>
+
+    <header>Specifications</header>
+
+    <div class="Flex">
+
+        <div class="table-CI">
+
+            <h2 class="fff">week days</h2>
+
+            <table>
+                <tbody>
+
+                    <tr class="trbbb">
+                        <td class="time-col">شنبه<br></td>
+                        <td>ادبیات</td>
+                        <td>ریاضی</td>
+                        <td>نگارش</td>
+                    </tr>
+
+                    <tr class="trbbb">
+                        <td class="time-col">یکشنبه<br></td>
+                        <td>زبان</td>
+                        <td>ورزش</td>
+                        <td>معارف</td>
+                    </tr>
+
+                    <tr class="trbbb">
+                        <td class="time-col">دوشنبه<br></td>
+                        <td>قرآن</td>
+                        <td>فناوری</td>
+                        <td>عربی</td>
+                    </tr>
+
+                    <tr class="trbbb">
+                        <td class="time-col">سه شنبه<br></td>
+                        <td>ریاضی</td>
+                        <td>هنر</td>
+                        <td>دفاعی</td>
+                    </tr>
+
+                    <tr class="trbbb">
+                        <td class="time-col">چهارشنبه<br></td>
+                        <td>مطالعات</td>
+                        <td>علوم/ مطالعات</td>
+                        <td>علوم</td>
+                    </tr>
+
+                    <tr class="trbbb">
+                        <td class="time-col">پنجشنبه<br></td>
+                        <td colspan="3">تعطیل</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <div lang="en" dir="ltr" class="Created">
+        Created by Moghadasian
+    </div>
+
+    <footer>Website Builder Simulator</footer>
+
+    <!-- Settings Panel -->
+
+    <div class="settings-overlay" id="settingsOverlay">
+
+        <div class="settings-panel">
+
+            <div class="settings-header">
+                <h2 id="settingsTitle">Settings</h2>
+                <button id="closeSettings">✕</button>
+            </div>
+
+            <div class="setting-item">
+                <label id="languageLabel">Language</label>
+
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="fa">فارسی</option>
+                    <option value="ru">Русский</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label id="themeLabel">Appearance</label>
+
+                <select id="themeSelect">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label id="fontLabel">Font Size</label>
+
+                <select id="fontSelect">
+                    <option value="small">Small</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label id="animationLabel">Background Animation</label>
+
+                <select id="animationSelect">
+                    <option value="on">On</option>
+                    <option value="off">Off</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" id="resetSettings">
+                Reset Settings
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        "use strict";
+
+        // Translations
+
+        const translations = {
+
+            en: {
+                title: "Specifications",
+                daysTitle: "Week Days",
+                footer: "Website Builder Simulator",
+                created: "Created by Moghadasian",
+
+                days: [
+                    ["Saturday", "Literature", "Math", "Writing"],
+                    ["Sunday", "English", "Sports", "Religious Studies"],
+                    ["Monday", "Quran", "Technology", "Arabic"],
+                    ["Tuesday", "Math", "Art", "Defense Studies"],
+                    ["Wednesday", "Social Studies", "Science / Social Studies", "Science"],
+                    ["Thursday", "Holiday"]
+                ],
+
+                settings: "Settings",
+                language: "Language",
+                theme: "Appearance",
+                font: "Font Size",
+                animation: "Background Animation",
+                reset: "Reset Settings",
+
+                dark: "Dark",
+                light: "Light",
+                small: "Small",
+                normal: "Normal",
+                large: "Large",
+                on: "On",
+                off: "Off"
+            },
+
+            fa: {
+                title: "مشخصات",
+                daysTitle: "روزهای هفته",
+                footer: "شبیه‌ساز ساخت وب‌سایت",
+                created: "ساخته شده توسط Moghadasian",
+
+                days: [
+                    ["شنبه", "ادبیات", "ریاضی", "نگارش"],
+                    ["یکشنبه", "زبان", "ورزش", "معارف"],
+                    ["دوشنبه", "قرآن", "فناوری", "عربی"],
+                    ["سه‌شنبه", "ریاضی", "هنر", "دفاعی"],
+                    ["چهارشنبه", "مطالعات", "علوم / مطالعات", "علوم"],
+                    ["پنجشنبه", "تعطیل"]
+                ],
+
+                settings: "تنظیمات",
+                language: "زبان",
+                theme: "ظاهر",
+                font: "اندازه نوشته",
+                animation: "انیمیشن پس‌زمینه",
+                reset: "بازنشانی تنظیمات",
+
+                dark: "تیره",
+                light: "روشن",
+                small: "کوچک",
+                normal: "معمولی",
+                large: "بزرگ",
+                on: "روشن",
+                off: "خاموش"
+            },
+
+            ru: {
+                title: "Расписание",
+                daysTitle: "Дни недели",
+                footer: "Симулятор создания сайтов",
+                created: "Создано Moghadasian",
+
+                days: [
+                    ["Суббота", "Литература", "Математика", "Письмо"],
+                    ["Воскресенье", "Английский", "Спорт", "Религия"],
+                    ["Понедельник", "Коран", "Технологии", "Арабский"],
+                    ["Вторник", "Математика", "Искусство", "Оборона"],
+                    ["Среда", "Обществознание", "Наука / Обществознание", "Наука"],
+                    ["Четверг", "Выходной"]
+                ],
+
+                settings: "Настройки",
+                language: "Язык",
+                theme: "Оформление",
+                font: "Размер шрифта",
+                animation: "Анимация фона",
+                reset: "Сбросить настройки",
+
+                dark: "Тёмная",
+                light: "Светлая",
+                small: "Маленький",
+                normal: "Обычный",
+                large: "Большой",
+                on: "Включено",
+                off: "Выключено"
+            },
+
+            ja: {
+                title: "時間割",
+                daysTitle: "週間スケジュール",
+                footer: "ウェブサイトビルダーシミュレーター",
+                created: "制作: Moghadasian",
+
+                days: [
+                    ["土曜日", "文学", "数学", "作文"],
+                    ["日曜日", "英語", "体育", "宗教"],
+                    ["月曜日", "コーラン", "テクノロジー", "アラビア語"],
+                    ["火曜日", "数学", "美術", "防衛"],
+                    ["水曜日", "社会", "理科 / 社会", "理科"],
+                    ["木曜日", "休み"]
+                ],
+
+                settings: "設定",
+                language: "言語",
+                theme: "外観",
+                font: "文字サイズ",
+                animation: "背景アニメーション",
+                reset: "設定をリセット",
+
+                dark: "ダーク",
+                light: "ライト",
+                small: "小",
+                normal: "標準",
+                large: "大",
+                on: "オン",
+                off: "オフ"
+            }
+
+        };
+
+
+        // Elements
+
+        const STORAGE_KEY = "weeklyScheduleSettings";
+
+        const defaultSettings = {
+            language: "en",
+            theme: "dark",
+            font: "normal",
+            animation: "on"
+        };
+
+        const languageSelect = document.getElementById("languageSelect");
+        const themeSelect = document.getElementById("themeSelect");
+        const fontSelect = document.getElementById("fontSelect");
+        const animationSelect = document.getElementById("animationSelect");
+
+        const overlay = document.getElementById("settingsOverlay");
+        const settingsButton = document.getElementById("settingsBtn");
+
+
+        // Apply Language
+
+        function applyLanguage(language) {
+
+            const text = translations[language];
+
+            if (!text) return;
+
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "fa" ? "rtl" : "ltr";
+
+            document.querySelector("header").textContent = text.title;
+
+            document.querySelector(".fff").textContent = text.daysTitle;
+
+            document.querySelector("footer").textContent = text.footer;
+
+            document.querySelector(".Created").textContent = text.created;
+
+            const rows = document.querySelectorAll("tbody tr");
+
+            rows.forEach((row, rowIndex) => {
+
+                const cells = row.querySelectorAll("td");
+
+                cells.forEach((cell, cellIndex) => {
+
+                    const translatedValue =
+                        text.days[rowIndex]?.[cellIndex];
+
+                    if (translatedValue !== undefined) {
+                        cell.textContent = translatedValue;
+                    }
+
+                });
+
+            });
+
+            document.getElementById("settingsTitle").textContent = text.settings;
+
+            document.getElementById("languageLabel").textContent = text.language;
+
+            document.getElementById("themeLabel").textContent = text.theme;
+
+            document.getElementById("fontLabel").textContent = text.font;
+
+            document.getElementById("animationLabel").textContent = text.animation;
+
+            document.getElementById("resetSettings").textContent = text.reset;
+
+            themeSelect.options[0].textContent = text.dark;
+            themeSelect.options[1].textContent = text.light;
+
+            fontSelect.options[0].textContent = text.small;
+            fontSelect.options[1].textContent = text.normal;
+            fontSelect.options[2].textContent = text.large;
+
+            animationSelect.options[0].textContent = text.on;
+            animationSelect.options[1].textContent = text.off;
+
+            settingsButton.setAttribute("aria-label", text.settings);
+
+        }
+
+
+        // Apply Theme
+
+        function applyTheme(theme) {
+
+            document.body.classList.toggle(
+                "light-mode",
+                theme === "light"
+            );
+
+        }
+
+
+        // Apply Font Size
+
+        function applyFont(size) {
+
+            document.body.classList.remove(
+                "font-small",
+                "font-large"
+            );
+
+            if (size === "small") {
+
+                document.body.classList.add("font-small");
+
+            }
+
+            else if (size === "large") {
+
+                document.body.classList.add("font-large");
+
+            }
+
+        }
+
+
+        // Apply Background Animation
+
+        function applyAnimation(state) {
+
+            document.body.classList.toggle(
+                "animation-off",
+                state === "off"
+            );
+
+        }
+
+
+        // Save Settings
+
+        function saveSettings() {
+
+            const settings = {
+
+                language: languageSelect.value,
+                theme: themeSelect.value,
+                font: fontSelect.value,
+                animation: animationSelect.value
+
+            };
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(settings)
+                );
+
+            }
+
+            catch (error) {
+
+                console.error("Could not save settings:", error);
+
+            }
+
+        }
+
+
+        // Load Settings
+
+        function loadSettings() {
+
+            let settings = { ...defaultSettings };
+
+            try {
+
+                const savedSettings = localStorage.getItem(STORAGE_KEY);
+
+                if (savedSettings) {
+
+                    const parsed = JSON.parse(savedSettings);
+
+                    settings = {
+
+                        language: translations[parsed.language]
+                            ? parsed.language
+                            : defaultSettings.language,
+
+                        theme: ["dark", "light"].includes(parsed.theme)
+                            ? parsed.theme
+                            : defaultSettings.theme,
+
+                        font: ["small", "normal", "large"].includes(parsed.font)
+                            ? parsed.font
+                            : defaultSettings.font,
+
+                        animation: ["on", "off"].includes(parsed.animation)
+                            ? parsed.animation
+                            : defaultSettings.animation
+
+                    };
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error("Could not load settings:", error);
+
+                settings = { ...defaultSettings };
+
+            }
+
+            languageSelect.value = settings.language;
+            themeSelect.value = settings.theme;
+            fontSelect.value = settings.font;
+            animationSelect.value = settings.animation;
+
+            applyLanguage(settings.language);
+            applyTheme(settings.theme);
+            applyFont(settings.font);
+            applyAnimation(settings.animation);
+
+        }
+
+
+        // Open Settings
+
+        function openSettings() {
+
+            overlay.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+            document.getElementById("closeSettings").focus();
+
+        }
+
+
+        // Close Settings
+
+        function closeSettings() {
+
+            overlay.classList.remove("active");
+
+            document.body.style.overflow = "";
+
+            settingsButton.focus();
+
+        }
+
+
+        // Language Event
+
+        languageSelect.addEventListener("change", () => {
+
+            applyLanguage(languageSelect.value);
+
+            saveSettings();
+
+        });
+
+
+        // Theme Event
+
+        themeSelect.addEventListener("change", () => {
+
+            applyTheme(themeSelect.value);
+
+            saveSettings();
+
+        });
+
+
+        // Font Event
+
+        fontSelect.addEventListener("change", () => {
+
+            applyFont(fontSelect.value);
+
+            saveSettings();
+
+        });
+
+
+        // Animation Event
+
+        animationSelect.addEventListener("change", () => {
+
+            applyAnimation(animationSelect.value);
+
+            saveSettings();
+
+        });
+
+
+        // Settings Button
+
+        settingsButton.addEventListener("click", openSettings);
+
+
+        // Close Button
+
+        document.getElementById("closeSettings")
+            .addEventListener("click", closeSettings);
+
+
+        // Close When Clicking Outside
+
+        overlay.addEventListener("click", (event) => {
+
+            if (event.target === overlay) {
+
+                closeSettings();
+
+            }
+
+        });
+
+
+        // Close With Escape
+
+        document.addEventListener("keydown", (event) => {
+
+            if (
+                event.key === "Escape" &&
+                overlay.classList.contains("active")
+            ) {
+
+                closeSettings();
+
+            }
+
+        });
+
+
+        // Reset Settings
+
+        document.getElementById("resetSettings")
+            .addEventListener("click", () => {
+
+                try {
+
+                    localStorage.removeItem(STORAGE_KEY);
+
+                }
+
+                catch (error) {
+
+                    console.error("Could not reset settings:", error);
+
+                }
+
+                loadSettings();
+
+            });
+
+
+        // Initialize
+
+        loadSettings();
+
+    </script>
+
+</body>
+</html>
